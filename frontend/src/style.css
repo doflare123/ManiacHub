@@ -1,0 +1,363 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  font:
+    15px "Segoe UI",
+    sans-serif;
+  color: #eef3f6;
+  --accent: #1bd96a;
+  --line: #30353a;
+  --muted: #a1abb5;
+}
+.shell {
+  display: grid;
+  grid-template-columns: 264px 1fr;
+  height: 100vh;
+}
+aside,
+main {
+  overflow: auto;
+  padding: 36px 22px;
+}
+aside {
+  background: #191d25;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+main {
+  padding: 48px clamp(32px, 5vw, 85px);
+}
+strong,
+button,
+.line,
+header,
+footer,
+.row,
+.search,
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+strong {
+  font-size: 23px;
+  letter-spacing: -1px;
+  margin: 0 10px 18px;
+}
+strong svg,
+small,
+.selected,
+.tile,
+.active {
+  color: var(--accent);
+}
+small {
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+aside small {
+  margin: 22px 10px 10px;
+  color: var(--muted);
+}
+button,
+input {
+  font: inherit;
+  border: 1px solid var(--line);
+  background: #1b2025;
+  border-radius: 9px;
+  color: inherit;
+  padding: 12px 16px;
+}
+button {
+  cursor: pointer;
+  font-weight: 600;
+  white-space: nowrap;
+  font-size: 14px;
+  justify-content: center;
+}
+button:hover {
+  background: #30373d;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+button svg,
+.row svg,
+.search svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+aside button {
+  background: transparent;
+  border-color: transparent;
+  text-align: left;
+  justify-content: flex-start;
+}
+span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.selected {
+  background: #25352b;
+}
+.add {
+  border: 1px dashed #49505a;
+  margin-top: 8px;
+}
+footer,
+sub,
+p,
+.row svg,
+.search svg {
+  color: var(--muted);
+}
+footer {
+  margin-top: auto;
+  padding: 25px 6px 0;
+  font-size: 13px;
+}
+sub {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  margin-top: 3px;
+}
+article {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.tile {
+  padding: 24px;
+  background: #223629;
+  border-radius: 24px;
+  margin-bottom: 12px;
+}
+h1 {
+  font-size: 32px;
+  letter-spacing: -1px;
+  margin: 14px 0;
+  overflow-wrap: anywhere;
+}
+header h1,
+.row sub {
+  margin-right: auto;
+}
+.row sub {
+  margin: 0 0 0 auto;
+}
+p {
+  line-height: 1.6;
+  margin: 0 0 25px;
+  overflow-wrap: anywhere;
+}
+.primary,
+.primary:hover {
+  color: #152515;
+  background: var(--accent);
+}
+.primary:hover {
+  filter: brightness(0.9);
+}
+form {
+  margin-top: 30px;
+  max-width: 730px;
+  padding: 28px;
+  background: #161a1e;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+label {
+  display: block;
+  flex: 1;
+  font-size: 14px;
+  font-weight: 600;
+}
+input {
+  width: 100%;
+  min-width: 0;
+  font-weight: 400;
+  outline-color: var(--accent);
+}
+label input {
+  margin-top: 10px;
+}
+.line {
+  margin: 10px 0 22px;
+  justify-content: space-between;
+}
+fieldset .line:last-child {
+  margin-top: 24px;
+  justify-content: flex-start;
+  margin: 0;
+}
+.tabs {
+  border-bottom: 1px solid var(--line);
+  margin: 28px 0 20px;
+}
+.tabs button {
+  background: none;
+  border: none;
+  border-radius: 0;
+  padding: 14px 5px;
+}
+.tabs .active {
+  box-shadow: 0 2px var(--accent);
+}
+.search {
+  position: relative;
+  width: 45%;
+}
+.search svg {
+  position: absolute;
+  left: 13px;
+}
+.search input {
+  padding: 10px 10px 10px 40px;
+}
+.row {
+  border-bottom: 1px solid #252b30;
+  padding: 14px 4px;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+[role="alert"] {
+  padding: 14px;
+  background: #422627;
+  color: #ffb4b1;
+  border-radius: 10px;
+}
+
+body {
+  background: #101218;
+  color-scheme: dark;
+}
+main {
+  padding-top: 34px;
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+form {
+  margin-top: 12px;
+  background: #191d25;
+}
+fieldset > label {
+  margin-bottom: 16px;
+}
+fieldset > sub {
+  line-height: 1.55;
+  margin-top: 8px;
+}
+.choices,
+.actions,
+.columns {
+  display: flex;
+  gap: 12px;
+  margin: 0 0 22px;
+  flex-wrap: wrap;
+}
+.choices button {
+  flex: 1;
+  background: #242a34;
+  flex-direction: column;
+  padding: 20px 14px;
+  min-width: 130px;
+}
+.choices button svg {
+  height: 27px;
+  width: 27px;
+  color: var(--accent);
+}
+.choices button:hover,
+.choices button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: #193329;
+}
+article .choices button {
+  min-width: 158px;
+  padding: 32px 18px;
+}
+select,
+textarea,
+input {
+  background: #10141b;
+  color: inherit;
+  font: inherit;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #373e49;
+  border-radius: 10px;
+  outline-color: var(--accent);
+}
+textarea,
+select {
+  margin-top: 8px;
+}
+textarea {
+  min-height: 110px;
+  resize: vertical;
+  font-weight: 400;
+}
+.columns label {
+  min-width: 220px;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font:
+    14px/1.7 "Segoe UI",
+    sans-serif;
+  color: #cbd2db;
+}
+.actions select {
+  margin: 0;
+  width: auto;
+  max-width: 100%;
+}
+.world,
+b {
+  background: #1b332a;
+  color: #70ed9e;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  overflow-wrap: anywhere;
+}
+b {
+  padding: 3px 8px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.row button {
+  padding: 6px;
+  margin-left: auto;
+}
+aside button span {
+  min-width: 0;
+}
+aside .primary {
+  justify-content: center;
+}
+aside .selected {
+  box-shadow: inset 3px 0 var(--accent);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
