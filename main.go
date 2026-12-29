@@ -65,3 +65,20 @@ func main() {
 		log.Fatal(err)
 	}
 }
+
+func (a *App) RemoveProfile(id string) error {
+	a.out.mu.Lock()
+	defer a.out.mu.Unlock()
+	if err := a.lib.Remove(id); err != nil {
+		return err
+	}
+	if a.out.plan != nil && a.out.plan.ProjectID() == id {
+		a.out.plan = nil
+	}
+	for path, artifact := range a.out.artifacts {
+		if artifact.Project == id {
+			delete(a.out.artifacts, path)
+		}
+	}
+	return nil
+}

@@ -361,3 +361,37 @@ aside .selected {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+.remove-project {
+  color: #ff9599;
+}
+.remove-project:hover {
+  background: #47262c;
+  border-color: #a04c56;
+}
+.remove-dialog {
+  width: min(490px, 90vw);
+  border: 1px solid #414957;
+  border-radius: 16px;
+  background: #191d25;
+  color: inherit;
+  padding: 26px;
+}
+.remove-dialog::backdrop {
+  background: #06090dcc;
+}
+.remove-dialog h2 {
+  margin-top: 0;
+  overflow-wrap: anywhere;
+}
+.remove-dialog div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+.remove-dialog .remove-project {
+  background: #ff9599;
+  color: #341519;
+}
+.remove-dialog .remove-project:hover {
+  background: #ffb5b8;
+}

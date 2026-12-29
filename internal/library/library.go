@@ -209,3 +209,11 @@ func (l *Library) Save(r Request) (Profile, error) {
 	_, err = l.db.Exec("INSERT OR REPLACE INTO profiles(id,snapshot) VALUES(?,?)", id, string(data))
 	return p, err
 }
+
+// Remove forgets one library entry even when its source is offline.
+func (l *Library) Remove(id string) error {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	_, err := l.db.Exec("DELETE FROM profiles WHERE id = ?", id)
+	return err
+}

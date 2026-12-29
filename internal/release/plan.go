@@ -222,3 +222,5 @@ func Prepare(p library.Profile) (*Plan, error) {
 	sort.Slice(plan.Entries, func(i, j int) bool { return plan.Entries[i].Path < plan.Entries[j].Path })
 	return plan, nil
 }
+
+func (p *Plan) ProjectID() string { return p.profile.ID }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Box,
@@ -13,8 +13,16 @@ import {
   Map as MapIcon,
   X,
   Star,
+  Trash2,
 } from "lucide-react";
-import { Choose, Profiles, Save, Jar, Worlds } from "../wailsjs/go/main/App";
+import {
+  Choose,
+  Profiles,
+  Save,
+  Jar,
+  Worlds,
+  RemoveProfile,
+} from "../wailsjs/go/main/App";
 import type { library } from "../wailsjs/go/models";
 import { ExportPanel } from "./Export";
 import { Notes } from "./Notes";
@@ -95,6 +103,31 @@ function App() {
   function add(k = "pack") {
     warn("");
     edit({ ...blank, Kind: k });
+  }
+  const removal = useRef<HTMLDialogElement>(null);
+  async function removeProject(project: Profile) {
+    wait(true);
+    warn("");
+    try {
+      await RemoveProfile(project.ID);
+      const index = items.indexOf(project);
+      const remaining = items.filter((item) => item.ID !== project.ID);
+      setItems(remaining);
+      show(remaining[Math.min(index, remaining.length - 1)]?.ID ?? "");
+      const id = project.ID;
+      for (const key of [
+        "export-v1:" + id,
+        "notes:" + id + ":ru",
+        "notes:" + id + ":en",
+        "publish:" + id + ":mr",
+        "publish:" + id + ":cf",
+      ])
+        localStorage.removeItem(key);
+    } catch (e) {
+      warn(String(e));
+    } finally {
+      wait(false);
+    }
   }
   async function scan(data: Draft) {
     wait(true);
@@ -334,6 +367,15 @@ function App() {
             <header>
               <h1>{p.Name}</h1>
               <button
+                className="remove-project"
+                title="Убрать из библиотеки"
+                aria-label="Убрать из библиотеки"
+                disabled={busy}
+                onClick={() => removal.current?.showModal()}
+              >
+                <Trash2 />
+              </button>
+              <button
                 title="Настройки проекта"
                 disabled={busy}
                 onClick={() => edit(draft(p))}
@@ -349,6 +391,37 @@ function App() {
                 {busy ? "Проверка…" : "Сканировать"}
               </button>
             </header>
+            <dialog
+              ref={removal}
+              aria-labelledby="remove-title"
+              aria-describedby="remove-info"
+              className="remove-dialog"
+            >
+              <h2 id="remove-title">Убрать «{p.Name}» из библиотеки?</h2>
+              <p>
+                {kind(p.Kind).label} · {p.Game}
+                {p.World && " · " + p.World}
+                <br />
+                {p.Path}
+              </p>
+              <p id="remove-info">
+                ManiacHub удалит запись проекта, настройки экспорта, привязки
+                площадок и черновики релиза. Файлы на диске и опубликованные
+                версии сохранятся.
+              </p>
+              <div>
+                <button onClick={() => removal.current?.close()}>Отмена</button>
+                <button
+                  className="remove-project"
+                  onClick={() => {
+                    removal.current?.close();
+                    removeProject(p);
+                  }}
+                >
+                  Убрать из библиотеки
+                </button>
+              </div>
+            </dialog>
             <p>{p.Path}</p>
             {p.World && (
               <div className="world">
